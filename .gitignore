@@ -1,0 +1,42 @@
+# Private working notes and unpublished write-ups (active Sherlocks)
+_private/
+
+# Evidence and archives never belong in this repo
+HTB-evidence/
+evidence/
+*.zip
+*.7z
+*.rar
+*.gz
+*.evtx
+*.log
+wtmp
+btmp
+utmp
+*.pcap
+*.pcapng
+*.raw
+*.mem
+*.dmp
+*.vmem
+*.E01
+*.vhd
+*.vhdx
+*.ad1
+
+# Possible malware samples
+*.exe
+*.dll
+*.bin
+*.ps1
+*.vbs
+*.js
+*.hta
+*.lnk
+*.docm
+*.xlsm
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
