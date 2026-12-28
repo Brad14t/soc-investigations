@@ -9,6 +9,7 @@ I'm starting with [Hack The Box Sherlocks](https://www.hackthebox.com/), which a
 | # | Investigation | Difficulty | Focus | Tools | Status |
 |---|---|---|---|---|---|
 | 1 | [Brutus](sherlocks/brutus/README.md) | Very Easy | Linux authentication logs, SSH brute force | WSL, grep, `utmp.py`, MITRE ATT&CK | Published |
+| 2 | CincoDeTiburon | Very Easy | - | - | Write-up pending retirement |
 
 **Status key**
 
