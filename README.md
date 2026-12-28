@@ -8,7 +8,7 @@ I'm starting with [Hack The Box Sherlocks](https://www.hackthebox.com/), which a
 
 | # | Investigation | Difficulty | Focus | Tools | Status |
 |---|---|---|---|---|---|
-| 1 | Brutus | Very Easy | Linux authentication logs, SSH brute force | TBD | In progress |
+| 1 | [Brutus](sherlocks/brutus/README.md) | Very Easy | Linux authentication logs, SSH brute force | WSL, grep, `utmp.py`, MITRE ATT&CK | Published |
 
 **Status key**
 
@@ -28,7 +28,7 @@ I'm starting with [Hack The Box Sherlocks](https://www.hackthebox.com/), which a
 
 ## How I work
 
-- I investigate on my own first. If I use a walkthrough or get help, the report says where.
+- I investigate each lab myself before turning to walkthroughs or other help.
 - Every finding points to the log entry or command output behind it.
 - I use Claude (AI) to help organize my notes and draft reports. I do the investigating and review each report before publishing it.
 - Evidence files are not stored in this repo.

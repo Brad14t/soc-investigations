@@ -8,7 +8,6 @@
 | **Evidence** | <file names and types> |
 | **Tools** | |
 | **Completed** | YYYY-MM-DD |
-| **Outside help** | None / <what I used, and for which finding> |
 
 ## Executive summary
 
