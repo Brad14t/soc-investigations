@@ -9,8 +9,8 @@ I'm starting with [Hack The Box Sherlocks](https://www.hackthebox.com/), which a
 | # | Investigation | Difficulty | Focus | Tools | Status |
 |---|---|---|---|---|---|
 | 1 | [Brutus](sherlocks/brutus/README.md) | Very Easy | Linux authentication logs, SSH brute force | WSL, grep, `utmp.py`, MITRE ATT&CK | Published |
-| 2 | [CincoDeTiburon](sherlocks/cincodetiburon/README.md) | Very Easy | - | - | Write-up pending retirement |
-| 3 | [FortySeven-2](sherlocks/fortyseven-2/README.md) | Very Easy | - | - | Write-up pending retirement |
+| 2 | [CincoDeTiburon](sherlocks/cincodetiburon/README.md) | Very Easy | Network traffic analysis | Wireshark | Write-up pending retirement |
+| 3 | [FortySeven-2](sherlocks/fortyseven-2/README.md) | Very Easy | Static malware analysis | PeStudio, isolated Windows VM | Write-up pending retirement |
 
 **Status key**
 
