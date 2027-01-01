@@ -44,19 +44,19 @@ The first recorded logon for `CyberJunkie` was at 14:37:09. It was logon type 2 
 
 This is the first logon in the **surviving** records. The same user cleared the Security log about 24 seconds earlier and then restarted the computer, so earlier logons are missing.
 
-![Security log showing the CyberJunkie logon](images/01-first-logon.png)
+![Security log showing the CyberJunkie logon](https://github.com/user-attachments/assets/980f86f7-4734-4d2d-8d34-d92fd211e85d)
 
 ### 2. SharpHound was downloaded and not successfully quarantined
 
 Defender flagged `SharpHound-v1.1.0.zip` in the user's Downloads folder as a high-severity hacking tool. SharpHound collects data for BloodHound, which finds routes to higher privileges in Active Directory. The alert also recorded a GitHub download address, which shows where the file came from.
 
-![Defender detection naming SharpHound](images/02-defender-detection.png)
+![Defender detection naming SharpHound](https://github.com/user-attachments/assets/d1f24668-5384-4ba9-8b5b-de2678eb5f35)
 
-![Defender record of the file path and download source](images/03-sharphound-path.png)
+![Defender record of the file path and download source](https://github.com/user-attachments/assets/d003759d-1944-4081-8596-c90ee928562b)
 
 Defender's action was **Quarantine**, but both attempts returned error `0x80508023`: the file could not be found. The logs do not show whether it had been moved, deleted or extracted.
 
-![Quarantine action with its error code](images/04-quarantine-failed.png)
+![Quarantine action with its error code](https://github.com/user-attachments/assets/ff2186e3-4014-4fd8-8168-720a62d8192e)
 
 ### 3. The firewall was opened for a likely command-and-control port
 
@@ -72,9 +72,9 @@ Two minutes after the detection, `CyberJunkie` added a rule through the Windows 
 
 Port 4444 is the default for many Metasploit payloads. Together with the rule's name, this indicates an intent to let a payload connect out to a command server.
 
-![Firewall rule name](images/05-firewall-rule.png)
+![Firewall rule name](https://github.com/user-attachments/assets/906b2309-928d-4465-b8f0-92bfb2c1ba1f)
 
-![Firewall rule direction and protocol](images/06-rule-direction.png)
+![Firewall rule direction and protocol](https://github.com/user-attachments/assets/34cda399-5476-4462-8157-185cf1d87d16)
 
 ### 4. The audit policy was changed
 
@@ -82,7 +82,7 @@ Success auditing was turned **on** for `Other Object Access Events`. This added 
 
 The event names the computer's system account, not a person, so linking it to `CyberJunkie` relies on the timing.
 
-![Audit policy change](images/07-audit-policy-change.png)
+![Audit policy change](https://github.com/user-attachments/assets/75c36a75-b7aa-49ab-93d1-906595b4a4a3)
 
 ### 5. A script was scheduled to run every day
 
@@ -97,11 +97,11 @@ A scheduled task stays in place after a restart, so it is a common way to keep a
 
 The task was created under Logon ID `0x25F28`, the same ID as the 14:37:09 logon. This ties it to that session.
 
-![Scheduled task name and logon ID](images/08-scheduled-task.png)
+![Scheduled task name and logon ID](https://github.com/user-attachments/assets/1df68c8d-8282-4f40-9791-99beda1f0a75)
 
-![Script run by the task](images/09-task-command.png)
+![Script run by the task](https://github.com/user-attachments/assets/36cb4450-7f7b-4bf4-9928-751b68a63b8a)
 
-![Arguments passed to the script](images/10-task-arguments.png)
+![Arguments passed to the script](https://github.com/user-attachments/assets/4e40ad34-4355-4d1e-bfa1-cf26588f94f5)
 
 ### 6. PowerShell was used to hash the script
 
@@ -112,7 +112,7 @@ Get-FileHash -Algorithm md5 .\Desktop\Automation-HTB.ps1
 MD5: 36E606E249065E2BDFCA950DBB549C63
 ```
 
-![PowerShell command recorded by script block logging](images/11-powershell-command.png)
+![PowerShell command recorded by script block logging](https://github.com/user-attachments/assets/93781c36-7e6c-43bb-a78e-a820b8d6d656)
 
 ### 7. Logs were cleared
 
@@ -124,7 +124,7 @@ Microsoft-Windows-Windows Firewall With Advanced Security/Firewall
 
 The supplied firewall log still contains the rule, which suggests that copy was saved before the log was cleared.
 
-![System log showing the firewall log was cleared](images/12-firewall-log-cleared.png)
+![System log showing the firewall log was cleared](https://github.com/user-attachments/assets/70b02b3b-996f-459f-b1e9-3ea427e916d7)
 
 ## Limitations
 
