@@ -12,6 +12,7 @@ I'm starting with [Hack The Box Sherlocks](https://www.hackthebox.com/), which a
 | 2 | [CincoDeTiburon](sherlocks/cincodetiburon/README.md) | Very Easy | Network traffic analysis | Wireshark | Published |
 | 3 | [FortySeven-2](sherlocks/fortyseven-2/README.md) | Very Easy | Static malware analysis | PeStudio, isolated Windows VM | Published |
 | 4 | [Bumblebee](sherlocks/bumblebee/README.md) | Easy | Web logs and database analysis, credential theft | SQL, DB Browser for SQLite, WSL, MITRE ATT&CK | Published |
+| 5 | [LogJammer](sherlocks/logjammer/README.md) | Easy | Windows event logs, defense tampering | Event Viewer, WSL, MITRE ATT&CK | Published |
 
 
 ## What each report covers
