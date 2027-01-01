@@ -36,6 +36,5 @@ I'm starting with [Hack The Box Sherlocks](https://www.hackthebox.com/), which a
 
 ```
 sherlocks/<name>/README.md      Investigation report
-sherlocks/<name>/images/        Screenshots used in the report
 templates/                      Report template
 ```

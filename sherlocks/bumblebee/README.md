@@ -42,7 +42,7 @@ Excerpts are shortened, and URLs in the text are defanged.
 
 `apoole` and `apoole1` were registered 67 minutes apart from `10.10.0[.]78`. Both use `contractor.net` email addresses, while the main administrator uses `forela.co.uk`. Each account had a different role: `apoole1` posted the fake login page, and `apoole` later received administrator rights.
 
-![Forum users table showing both contractor accounts](images/01-forum-users.png)
+![Forum users table showing both contractor accounts](https://github.com/user-attachments/assets/bfa4ca0e-94e3-4b89-803b-b7662aa007b7)
 
 ### 2. A forum post hid a fake login page
 
@@ -54,7 +54,7 @@ Post 9, "Hello Everyone", looked like a friendly introduction. Its hidden code c
 
 The reply loaded in a hidden frame, and a cookie stopped the page from appearing again for 24 hours. A victim would simply have been returned to the normal forum.
 
-![Database record of the malicious post, post ID 9](images/02-malicious-post.png)
+![Database record of the malicious post, post ID 9](https://github.com/user-attachments/assets/96dd7bf3-69a8-4dc3-a823-b1c222cfdf55)
 
 ### 3. The administrator account was used from the contractor's machine
 
@@ -65,9 +65,9 @@ The reply loaded in a hidden frame, and a cookie stopped the page from appearing
 | **IP address** | `10.255.254[.]2` | `10.10.0[.]78` |
 | **Browser** | Chrome 112 on macOS | Firefox 112 on Windows |
 
-![Forum log showing the administrator login from the contractor IP address](images/03-admin-login.png)
+![Forum log showing the administrator login from the contractor IP address](https://github.com/user-attachments/assets/a30a60a2-fc7f-4baa-a4b0-de4a803a35cd)
 
-![Web log showing the administrator's usual browser](images/04-admin-user-agent.png)
+![Web log showing the administrator's usual browser](https://github.com/user-attachments/assets/c69936e7-55ca-47a0-bfc3-83c0ca1c664f)
 
 ### 4. The contractor gave themselves lasting access
 
@@ -77,7 +77,7 @@ Thirty-nine seconds after logging in, the session added `apoole` to the Administ
 LOG_USERS_ADDED   10.10.0.78   a:2:{i:0;s:14:"Administrators";i:1;s:6:"apoole";}
 ```
 
-![Forum log showing an account added to the Administrators group](images/05-added-to-administrators.png)
+![Forum log showing an account added to the Administrators group](https://github.com/user-attachments/assets/aa4fce2d-59bc-4a17-9541-1e30ed1b7efb)
 
 ### 5. The forum database was taken
 
@@ -89,13 +89,13 @@ A backup was created at 10:54:31 and downloaded at 11:01:38. The server returned
 
 The number in the file name, `1682506471`, is the same timestamp as the backup entry in `phpbb_log`, which links the two records.
 
-![Web log showing the database backup download](images/06-backup-download.png)
+![Web log showing the database backup download](https://github.com/user-attachments/assets/e86e1c11-ab11-4453-bd5d-37b0280e44b4)
 
 ### 6. The database contains a directory password in plain text
 
 The `phpbb_config` table stores the password the forum uses to connect to the company directory at `10.10.0[.]11`. The settings indicate Active Directory. The password is weak and is left out of this report.
 
-![Forum directory settings with the password redacted](images/07-ldap-settings-redacted.png)
+![Forum directory settings with the password redacted](https://github.com/user-attachments/assets/e66c28fb-9c1e-45a4-8b01-9d7b7d1b31ac)
 
 ## Limitations
 
