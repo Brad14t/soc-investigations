@@ -42,6 +42,8 @@ Excerpts are shortened, and URLs in the text are defanged.
 
 `apoole` and `apoole1` were registered 67 minutes apart from `10.10.0[.]78`. Both use `contractor.net` email addresses, while the main administrator uses `forela.co.uk`. Each account had a different role: `apoole1` posted the fake login page, and `apoole` later received administrator rights.
 
+![Forum users table showing both contractor accounts](images/01-forum-users.png)
+
 ### 2. A forum post hid a fake login page
 
 Post 9, "Hello Everyone", looked like a friendly introduction. Its hidden code covered the forum with a copy of the site showing a "Session Timeout" message and a login form. The form sent whatever was typed to the contractor's own machine:
@@ -52,6 +54,8 @@ Post 9, "Hello Everyone", looked like a friendly introduction. Its hidden code c
 
 The reply loaded in a hidden frame, and a cookie stopped the page from appearing again for 24 hours. A victim would simply have been returned to the normal forum.
 
+![Database record of the malicious post, post ID 9](images/02-malicious-post.png)
+
 ### 3. The administrator account was used from the contractor's machine
 
 `phpbb-admin` logged in from `10.10.0[.]78` the next day. Every earlier logged action by this account came from `10.255.254[.]2`. The browser changed as well:
@@ -61,6 +65,10 @@ The reply loaded in a hidden frame, and a cookie stopped the page from appearing
 | **IP address** | `10.255.254[.]2` | `10.10.0[.]78` |
 | **Browser** | Chrome 112 on macOS | Firefox 112 on Windows |
 
+![Forum log showing the administrator login from the contractor IP address](images/03-admin-login.png)
+
+![Web log showing the administrator's usual browser](images/04-admin-user-agent.png)
+
 ### 4. The contractor gave themselves lasting access
 
 Thirty-nine seconds after logging in, the session added `apoole` to the Administrators group. This access would have remained even if the administrator changed their password.
@@ -68,6 +76,8 @@ Thirty-nine seconds after logging in, the session added `apoole` to the Administ
 ```
 LOG_USERS_ADDED   10.10.0.78   a:2:{i:0;s:14:"Administrators";i:1;s:6:"apoole";}
 ```
+
+![Forum log showing an account added to the Administrators group](images/05-added-to-administrators.png)
 
 ### 5. The forum database was taken
 
@@ -79,9 +89,13 @@ A backup was created at 10:54:31 and downloaded at 11:01:38. The server returned
 
 The number in the file name, `1682506471`, is the same timestamp as the backup entry in `phpbb_log`, which links the two records.
 
+![Web log showing the database backup download](images/06-backup-download.png)
+
 ### 6. The database contains a directory password in plain text
 
 The `phpbb_config` table stores the password the forum uses to connect to the company directory at `10.10.0[.]11`. The settings indicate Active Directory. The password is weak and is left out of this report.
+
+![Forum directory settings with the password redacted](images/07-ldap-settings-redacted.png)
 
 ## Limitations
 
