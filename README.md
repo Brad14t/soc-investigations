@@ -13,11 +13,6 @@ I'm starting with [Hack The Box Sherlocks](https://www.hackthebox.com/), which a
 | 3 | [FortySeven-2](sherlocks/fortyseven-2/README.md) | Very Easy | Static malware analysis | PeStudio, isolated Windows VM | Published |
 | 4 | [Bumblebee](sherlocks/bumblebee/README.md) | Easy | Web logs and database analysis, credential theft | SQL, DB Browser for SQLite, WSL, MITRE ATT&CK | Published |
 
-**Status key**
-
-- **In progress:** I'm still investigating.
-- **Published:** the full report is available.
-- **Write-up pending retirement:** I've finished it, but the lab is still active. Hack The Box only allows solutions to be shared after a lab retires.
 
 ## What each report covers
 
