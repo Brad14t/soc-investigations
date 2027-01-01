@@ -14,6 +14,11 @@ I'm starting with [Hack The Box Sherlocks](https://www.hackthebox.com/), which a
 | 4 | [Bumblebee](sherlocks/bumblebee/README.md) | Easy | Web logs and database analysis, credential theft | SQL, DB Browser for SQLite, WSL, MITRE ATT&CK | Published |
 | 5 | [LogJammer](sherlocks/logjammer/README.md) | Easy | Windows event logs, defense tampering | Event Viewer, WSL, MITRE ATT&CK | Published |
 
+## Cybersecurity news
+
+Short entries on the security news I follow and what it means for a SOC. All entries are in [`news/`](news/).
+
+- [2027-01-01](news/2027-01-01.md): d0wnp0ur iOS exploit kit, AI-powered pentesting
 
 ## What each report covers
 
@@ -36,5 +41,6 @@ I'm starting with [Hack The Box Sherlocks](https://www.hackthebox.com/), which a
 
 ```
 sherlocks/<name>/README.md      Investigation report
+news/YYYY-MM-DD.md              Daily cybersecurity news
 templates/                      Report template
 ```
